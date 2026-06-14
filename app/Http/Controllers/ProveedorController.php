@@ -88,9 +88,24 @@ class ProveedorController extends Controller
         );
     }
 
+    public function productos(int $id): JsonResponse
+    {
+        $proveedor = Proveedor::findOrFail($id);
+        $productos = $proveedor->productos()->orderBy('nombre')->get();
+
+        return response()->json([
+            'mensaje' => 'Productos del proveedor',
+            'data' => [
+                'proveedor' => $proveedor->only(['id', 'nombre']),
+                'productos' => $productos,
+            ],
+        ], Response::HTTP_OK);
+    }
+
     public function destroy(int $id): JsonResponse
     {
         $proveedor = Proveedor::findOrFail($id);
+        $proveedor->update(['estatus' => Proveedor::ESTATUS_INACTIVO]);
         $proveedor->delete();
 
         return response()->json(

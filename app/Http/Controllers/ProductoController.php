@@ -12,12 +12,10 @@ class ProductoController extends Controller
 {
     public function index(): JsonResponse
     {
-        $data = Producto::where('inventario', '>', 0)
-            ->with('proveedores')
-            ->get();
+        $data = Producto::with('proveedores')->get();
 
         return response()->json([
-            'mensaje' => 'Lista de productos', 'data' => $data], 
+            'mensaje' => 'Lista de productos', 'data' => $data],
             Response::HTTP_OK
         );
     }

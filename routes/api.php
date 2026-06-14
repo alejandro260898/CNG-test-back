@@ -16,6 +16,7 @@ Route::get('/proveedores', [ProveedorController::class, 'index']);
 Route::post('/proveedores', [ProveedorController::class, 'store']);
 Route::put('/proveedores/{id}', [ProveedorController::class, 'update']);
 Route::patch('/proveedores/{id}', [ProveedorController::class, 'update']);
+Route::get('/proveedores/{id}/productos', [ProveedorController::class, 'productos']);
 Route::get('/proveedores/{id}', [ProveedorController::class, 'show']);
 Route::delete('/proveedores/{id}', [ProveedorController::class, 'destroy']);
 
