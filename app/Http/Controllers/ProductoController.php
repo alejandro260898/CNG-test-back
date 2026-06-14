@@ -14,6 +14,8 @@ class ProductoController extends Controller
     {
         $data = Producto::with('proveedores')->get();
 
+        $data->each(fn (Producto $producto) => $producto->evaluarPromocion());
+
         return response()->json([
             'mensaje' => 'Lista de productos', 'data' => $data],
             Response::HTTP_OK

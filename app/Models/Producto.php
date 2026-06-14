@@ -45,13 +45,15 @@ class Producto extends Model
         if ($this->es_promocion) {
             return false;
         }
-        else if ($this->created_at->lte(now()->subDays(30))) {
-            $this->es_promocion = true;
-            $this->fecha_inicio_promocion = now();
-            $this->save();
 
+        if ($this->created_at->lte(now()->subDays(30))) {
+            $this->update([
+                'es_promocion' => true,
+                'fecha_inicio_promocion' => now(),
+            ]);
             return true;
         }
-        else return false;
+
+        return false;
     }
 }
