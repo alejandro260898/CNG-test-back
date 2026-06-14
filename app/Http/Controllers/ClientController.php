@@ -11,6 +11,6 @@ class ClientController extends Controller
     {
         $data = Client::all();
 
-        return response()->json(['message' => 'Client list', 'data' => $data], 200);
+        return response()->json(['mensaje' => 'Client list', 'data' => $data], 200);
     }
 }
